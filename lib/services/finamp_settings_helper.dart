@@ -170,6 +170,7 @@ class FinampSettingsHelper {
     finampSettingsTemp.downloadWorkers = DefaultSettings.downloadWorkers;
     finampSettingsTemp.maxConcurrentDownloads = DefaultSettings.maxConcurrentDownloads;
     finampSettingsTemp.downloadSizeWarningCutoff = DefaultSettings.downloadSizeWarningCutoff;
+    finampSettingsTemp.preferOfflineCacheWhenOnline = DefaultSettings.preferOfflineCacheWhenOnline;
 
     Hive.box<FinampSettings>("FinampSettings").put("FinampSettings", finampSettingsTemp);
   }

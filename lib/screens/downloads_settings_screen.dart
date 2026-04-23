@@ -89,6 +89,7 @@ class _DownloadsSettingsScreenState extends State<DownloadsSettingsScreen> {
               item: DownloadStub.fromFinampCollection(FinampCollection(type: FinampCollectionType.latest5Albums)),
             ),
           ),
+          const PreferOfflineCacheWhenOnlineSwitch(),
           const SyncOnStartupSwitch(),
           const PreferQuickSyncsSwitch(),
           const RedownloadTranscodesSwitch(),
@@ -253,6 +254,20 @@ class DownloadWorkersSelector extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class PreferOfflineCacheWhenOnlineSwitch extends ConsumerWidget {
+  const PreferOfflineCacheWhenOnlineSwitch({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return SwitchListTile.adaptive(
+      title: Text(AppLocalizations.of(context)!.preferOfflineCacheWhenOnline),
+      subtitle: Text(AppLocalizations.of(context)!.preferOfflineCacheWhenOnlineSubtitle),
+      value: ref.watch(finampSettingsProvider.preferOfflineCacheWhenOnline),
+      onChanged: FinampSetters.setPreferOfflineCacheWhenOnline,
     );
   }
 }

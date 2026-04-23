@@ -54,6 +54,13 @@ class DataSourceService {
       }
     });
 
+    ref.listen(finampSettingsProvider.preferOfflineCacheWhenOnline, (_, preferCache) {
+      _dataSourceServiceLogger.info("Prefer Offline Cache When Online Changed: $preferCache");
+      // Treat as a network source change since it affects whether we use
+      // local files or remote streams for downloaded tracks.
+      _onDataSourceChange(SourceChangeType.toOnline);
+    });
+
     ref.listen(FinampUserHelper.finampCurrentUserProvider.select((user) => user.value?.baseURL), (_, newUrl) {
       _dataSourceServiceLogger.info("Base URL Changed: $newUrl");
       bool isLocalUrl = finampUserHelper.currentUser?.isLocal ?? false;

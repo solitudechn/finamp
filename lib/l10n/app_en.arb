@@ -1998,6 +1998,14 @@
   "@redownloadSubtitle": {
     "description": "subtitle for download transcode setting which redownloads tracks with higher allowed qualities"
   },
+  "preferOfflineCacheWhenOnline": "Prefer Downloaded Cache When Online",
+  "@preferOfflineCacheWhenOnline": {
+    "description": "Title for setting that makes the app use downloaded (lower quality) tracks instead of streaming from the server when online"
+  },
+  "preferOfflineCacheWhenOnlineSubtitle": "When enabled, already downloaded tracks will be played from local storage even when online. When disabled, the app streams from the server for the highest quality.",
+  "@preferOfflineCacheWhenOnlineSubtitle": {
+    "description": "Subtitle explaining the prefer downloaded cache when online setting"
+  },
   "defaultDownloadLocationButton": "Set as default download location.  Disable to select per download.",
   "@defaultDownloadLocationButton": {
     "description": "Tooltip for button that sets a download location as the default."

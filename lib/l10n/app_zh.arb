@@ -1546,6 +1546,14 @@
     "@redownloadSubtitle": {
         "description": "subtitle for download transcode setting which redownloads tracks with higher allowed qualities"
     },
+    "preferOfflineCacheWhenOnline": "在线时优先使用下载缓存",
+    "@preferOfflineCacheWhenOnline": {
+        "description": "Title for setting that makes the app use downloaded (lower quality) tracks instead of streaming from the server when online"
+    },
+    "preferOfflineCacheWhenOnlineSubtitle": "开启后，即使处于在线模式，已下载的歌曲也会从本地存储播放。关闭时，应用会从服务器串流以获取最高品质。",
+    "@preferOfflineCacheWhenOnlineSubtitle": {
+        "description": "Subtitle explaining the prefer downloaded cache when online setting"
+    },
     "itemTypeSubtitle": "{itemType, select, album{专辑} playlist{播放列表} artist{艺术家} genre{流派} track{歌曲} library{库} unknown{项目} other{{itemType}}} {itemName}",
     "@itemTypeSubtitle": {
         "placeholders": {

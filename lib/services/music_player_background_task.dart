@@ -1363,31 +1363,37 @@ class MusicPlayerBackgroundTask extends BaseAudioHandler with SeekHandler, Queue
   /// Syncs the list of MediaItems (_queue) with the internal queue of the player.
   /// Called by onAddQueueItem and onUpdateQueue.
   Future<AudioSource> _queueItemToAudioSource(FinampQueueItem queueItem) async {
-    if (queueItem.item.extras!["downloadedTrackPath"] == null) {
+    final bool isOffline = queueItem.item.extras!["isOffline"] as bool;
+    final String? downloadedTrackPath = queueItem.item.extras!["downloadedTrackPath"] as String?;
+
+    if (downloadedTrackPath == null) {
       // If downloadedTrack wasn't passed, we assume that the item is not
       // downloaded.
 
       // If offline, we throw an error so that we don't accidentally stream from
       // the internet. See the big comment in _trackUri() to see why this was
       // passed in extras.
-      if (queueItem.item.extras!["isOffline"] as bool) {
+      if (isOffline) {
         return Future.error("Offline mode enabled but downloaded track not found.");
       } else {
         final trackUri = await _trackUri(queueItem.item);
         return AudioSource.uri(trackUri, tag: queueItem);
-        // if (queueItem.item.extras!["shouldTranscode"] == true) {
-        //   return HlsAudioSource(trackUri, tag: queueItem);
-        // } else {
-        //   return AudioSource.uri(trackUri, tag: queueItem);
-        // }
       }
     } else {
-      // We have to deserialise this because Dart is stupid and can't handle
-      // sending classes through isolates.
-      final downloadedTrackPath = queueItem.item.extras!["downloadedTrackPath"] as String;
+      // A downloaded version exists. Decide whether to use it or stream.
 
-      // Path verification and stuff is done in AudioServiceHelper, so this path
-      // should be valid.
+      // When online and the "prefer offline cache when online" setting is
+      // enabled, we still prefer the downloaded (potentially lower quality)
+      // file to save bandwidth and enable instant playback.
+      // When the setting is disabled and we are online, stream from the
+      // server for the highest quality instead of using the cached file.
+      if (!isOffline && !FinampSettingsHelper.finampSettings.preferOfflineCacheWhenOnline) {
+        // Online mode without the cache preference → stream from server
+        final trackUri = await _trackUri(queueItem.item);
+        return AudioSource.uri(trackUri, tag: queueItem);
+      }
+
+      // Offline mode OR online mode with preferOfflineCacheWhenOnline → use local file
       final downloadUri = Uri.file(downloadedTrackPath);
       return AudioSource.uri(downloadUri, tag: queueItem);
     }
